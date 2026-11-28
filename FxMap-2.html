@@ -1,0 +1,599 @@
+
+<div class="wrap">
+
+<nav>
+  <div class="brand">S+L Protocol</div>
+  <div class="sub">Structure + Spot the Liquidity<br>Mechanised. Drawings only.</div>
+  <a href="#verdict">The verdict</a>
+  <a href="#honest">What's good / what's broken</a>
+  <div class="grp">Conversion</div>
+  <a href="#gaps">The 10 gaps and their fixes</a>
+  <a href="#playlist">PDF vs the playlist</a>
+  <div class="grp">The protocol</div>
+  <a href="#levels">Level hierarchy</a>
+  <a href="#bias">Bias rules</a>
+  <a href="#gates">Gates</a>
+  <a href="#setups">Setup A and Setup B</a>
+  <a href="#trigger">Trigger sequence</a>
+  <a href="#manage">Stop, target, management</a>
+  <a href="#diagram">Anatomy</a>
+  <div class="grp">Money</div>
+  <a href="#sizing">Sizing</a>
+  <a href="#ceilings">Ceilings</a>
+  <div class="grp">Proof</div>
+  <a href="#backtest">Backtest protocol</a>
+  <a href="#math">Expectancy math</a>
+  <a href="#kill">Kill or keep</a>
+  <div class="grp">Operation</div>
+  <a href="#sop">Daily SOP</a>
+  <a href="#checklist">Checklist</a>
+  <a href="#leaks">Your four leaks</a>
+  <a href="#dodont">Do / Don't master list</a>
+  <a href="#plan">12-week plan</a>
+  <a href="#card">Rules card</a>
+  <a href="#appendix">Appendix</a>
+</nav>
+
+<main>
+
+<div class="kicker">Trading Hub handbook → mechanical protocol</div>
+<h1>S+L Protocol</h1>
+<p class="lede">Structure + Spot the Liquidity, taken from Mr. Khan's handbook and converted into a fixed, backtestable procedure. No indicators, no plotted lines, no opinions. XAU/USD, New York session, M15 context, M1 entry.</p>
+
+<div class="bar">
+  <button>Print / Save PDF</button>
+  <button>Reset checklist</button>
+</div>
+
+<h2 id="verdict">The verdict</h2>
+
+<div class="card key">
+<span class="tag k">The question, answered straight</span>
+<p><b>Is the handbook a profitable system if followed properly?</b></p>
+<p><b>No — not as written.</b> Not because the ideas are wrong, but because it is not a system. It is a vocabulary. It defines roughly twenty concepts and almost no variables: no valid-sweep threshold, no stop rule, no target selection rule, no session window, no trade cap, no loss ceiling. "Following it properly" cannot be verified because two readers will disagree on every one of those.</p>
+<p style="margin-bottom:0"><b>Is the underlying model sound?</b> Yes, and it is better than what you were running before. See below.</p>
+</div>
+
+<h3>Why the model has a real advantage</h3>
+<p>Research on 142,348 opening-range breakouts found that a momentum entry pays its worst slippage on its best signals — the faster and more violent the break, the more the fill costs you. Roughly 29% of the apparent edge in a breakout backtest is the fill assumption, not the market.</p>
+<p>The handbook does the opposite. It waits for the sweep to <i>finish</i>, then buys the retracement into the order block. That is a mean-reversion entry into a stop run. Mean-reversion entries buy into supply instead of chasing it, so they largely escape the fill tax. Structurally, that is a better place to be than a breakout.</p>
+<p>What it lacks is everything that turns a model into a measurable edge: a threshold, a filter, a ceiling and a sample.</p>
+
+<h3>What actually happens if you follow it as written</h3>
+<table>
+<thead><tr><th>Handbook rule</th><th>Consequence in practice</th></tr></thead>
+<tbody>
+<tr><td>"Risk 1–2% per trade"</td><td>At 1.5% with no daily cap, three losses is −4.5%. Two bad days a month is −9%.</td></tr>
+<tr><td>"Trade any session liquidity"</td><td>Asia sweeps, London sweeps, NY sweeps — 18+ hours of chart, 8–15 candidate trades a day.</td></tr>
+<tr><td>"Move SL to breakeven when market breaks recent high/low"</td><td>Arbitrary trigger → BE chop-outs on trades that would have paid.</td></tr>
+<tr><td>"1:5–1:10 is excellent"</td><td>True, but nothing in the book selects <i>which</i> trades can reach 5R. You hold for 5R on a setup whose next level is 1.2R away.</td></tr>
+<tr><td>"Order block is not SMC, just confirmation"</td><td>The book then spends four chapters on order blocks. Ambiguity compounds.</td></tr>
+<tr><td>"Read it again and again"</td><td>Re-reading builds familiarity, not expectancy. Nothing is counted.</td></tr>
+</tbody>
+</table>
+
+<div class="card warn">
+<span class="tag w">The blunt version</span>
+<p style="margin-bottom:0">Four years of SMC has given you a rich description of <i>why</i> price moved, delivered after the fact. It has not given you a rule that tells you, in advance, whether to take a specific trade. That is the gap this document closes — not by replacing the handbook, but by nailing down every point it left open.</p>
+</div>
+
+<h2 id="honest">What's good, what's broken</h2>
+
+<div class="grid2">
+<div class="card good">
+<span class="tag g">Keep</span>
+<ul style="margin-bottom:0">
+<li><b>Sweep → structure shift → OB entry.</b> Correct sequencing, and it avoids the fill tax.</li>
+<li><b>"OB is confirmation, not a signal."</b> Right. Naked order blocks are the single biggest source of SMC losses.</li>
+<li><b>"Wait for inducement or a sweep."</b> Right, and it is the whole point.</li>
+<li><b>Liquidity hierarchy by session and by day.</b> PDH/PDL and session extremes are genuinely where stops sit.</li>
+<li><b>"Don't chase 1:30 RR."</b> Correct.</li>
+<li><b>"Think about risk first, profit is automatic."</b> Correct.</li>
+<li><b>M15 context, M1 execution.</b> A sane pair for a day trader.</li>
+</ul>
+</div>
+<div class="card warn">
+<span class="tag w">Fix or drop</span>
+<ul style="margin-bottom:0">
+<li><b>1–2% risk.</b> Too high for discretionary work with no ceiling. → 0.5%.</li>
+<li><b>Unlimited sessions.</b> → one 75-minute window.</li>
+<li><b>"Sweep" with no definition.</b> → minimum penetration + close back inside.</li>
+<li><b>Any POI counts.</b> → ranked hierarchy, four tiers, only two are tradeable.</li>
+<li><b>BE on "recent high/low."</b> → BE at T1 only.</li>
+<li><b>1:5–1:10 as a goal.</b> → structural T1 with a 1.5R minimum, T2 for the rest.</li>
+<li><b>Ping-pong both sides.</b> → one bias per day, reversal only at Tier 1.</li>
+<li><b>No sample requirement.</b> → 100 backtested trades before a verdict.</li>
+</ul>
+</div>
+</div>
+
+<h2 id="gaps">The 10 gaps and their fixes</h2>
+<p>Each row is a place where the handbook leaves the decision to you. Left open, that is where your money goes. Closed, it becomes testable.</p>
+
+<table>
+<thead><tr><th>#</th><th>Handbook says</th><th>Why it fails</th><th>Protocol fixes it with</th></tr></thead>
+<tbody>
+<tr><td class="num">1</td><td>"Sweep the high/low"</td><td>Does not distinguish a sweep from a break. Every BOS becomes a "sweep" in hindsight.</td><td>Penetration ≥ 0.10% of price <b>and</b> M15 close back inside the prior range</td></tr>
+<tr><td class="num">2</td><td>"Identify POI"</td><td>Any level can be called a POI after the fact.</td><td>Fixed 4-tier hierarchy; only Tier 1 and 2 are tradeable</td></tr>
+<tr><td class="num">3</td><td>"Trade session liquidity"</td><td>Three sessions, 18 hours, 10+ candidates</td><td>NY window 09:45–11:00 ET only</td></tr>
+<tr><td class="num">4</td><td>"M15 HTF, M1 LTF"</td><td>No rule for when the pair expires or which direction is allowed</td><td>M15 for context only, bias locked before 09:30, M1 for trigger only</td></tr>
+<tr><td class="num">5</td><td>"LTF confirmation"</td><td>Undefined. Any M1 candle becomes "confirmation."</td><td>M1 CHoCH: close beyond the M1 swing formed <i>after</i> the sweep</td></tr>
+<tr><td class="num">6</td><td>"Enter on the order block"</td><td>No entry price inside the zone</td><td>Limit at 50% of the OB/FVG, valid 3 candles, then cancel</td></tr>
+<tr><td class="num">7</td><td>"Protect your stop loss"</td><td>Never says where the stop goes</td><td>Beyond the sweep extreme + buffer; never widened</td></tr>
+<tr><td class="num">8</td><td>"1:5–1:10 RR"</td><td>No structural test for whether 5R is reachable</td><td>T1 = nearest opposing liquidity, <b>≥1.5R or skip</b>; T2 = next level</td></tr>
+<tr><td class="num">9</td><td>"1–2% risk"</td><td>No ceiling, no ladder</td><td>0.5%, −1.5R day, −3R week, −6R month</td></tr>
+<tr><td class="num">10</td><td>"Move to breakeven"</td><td>Trigger is arbitrary and discretionary</td><td>BE at T1 only, plus 1× spread</td></tr>
+</tbody>
+</table>
+
+<h2 id="playlist">PDF vs the playlist</h2>
+
+<div class="card warn">
+<span class="tag w">Disclosure</span>
+<p style="margin-bottom:0">I could not load the playlist this turn (rate limits), so I am not going to invent its contents. Below is what is structurally true of handbooks vs video courses, plus a scorecard you can run on it in 20 minutes yourself. Do not take a comparison of unseen material as a review.</p>
+</div>
+
+<h3>Handbook vs video, structurally</h3>
+<table>
+<thead><tr><th>Dimension</th><th>Written handbook</th><th>Video playlist</th></tr></thead>
+<tbody>
+<tr><td>Searchable / skimmable</td><td>Yes</td><td>No — you scrub timelines</td></tr>
+<tr><td>Pace control</td><td>Yours</td><td>Presenter's</td></tr>
+<tr><td>Chart examples</td><td>Static, ambiguous</td><td>Animated, clearer</td></tr>
+<tr><td>Sequencing of rules</td><td>Explicit</td><td>Buried across 20 episodes</td></tr>
+<tr><td>Reference while trading</td><td>Usable</td><td>Useless</td></tr>
+<tr><td>Risk of concept sprawl</td><td>Medium</td><td>High — every episode adds a "must-know"</td></tr>
+<tr><td>Extractable to a checklist</td><td>Easier</td><td>Requires transcription</td></tr>
+</tbody>
+</table>
+
+<p><b>The honest structural answer:</b> neither format is a system, and format is not the variable that decides your profitability. A handbook and a playlist by the same author will describe the same twenty discretionary decisions. Whichever you pick, it becomes tradeable only when someone writes the thresholds down — which is what the rest of this document does.</p>
+
+<h4>Score the playlist yourself — 10 questions, 1 point each</h4>
+<p>Watch the first three episodes only. Score honestly. Below 6, do not switch to it.</p>
+<ol>
+<li>Does it state a <b>numeric</b> definition of a valid sweep?</li>
+<li>Does it state <b>where the stop goes</b>, in price terms?</li>
+<li>Does it state <b>which sessions</b> and <b>which hours</b> are allowed?</li>
+<li>Does it give a <b>maximum trades per day</b>?</li>
+<li>Does it give a <b>daily and weekly loss limit</b>?</li>
+<li>Does it name a <b>target selection rule</b>, not just an RR aspiration?</li>
+<li>Does it say what <b>invalidates</b> a setup before entry?</li>
+<li>Does it require a <b>sample size</b> before judging results?</li>
+<li>Does it show <b>losing trades</b>, not only winners?</li>
+<li>Could you write it as a 12-line checklist with no further judgement?</li>
+</ol>
+
+<div class="card rule">
+<span class="tag r">Decision rule</span>
+<p style="margin-bottom:0">If the playlist scores 8+ <b>and</b> its definitions contradict the handbook on a specific variable, follow the playlist on that variable and note it. If it scores 7 or below, ignore it and run this document. Do not run both. Mixing two sources is how you ended up with twenty systems.</p>
+</div>
+
+<h2 id="levels">Level hierarchy</h2>
+
+<p>Drawings only. Nothing plotted except horizontal lines. Mark these before 09:30 and leave them alone all day.</p>
+
+<table>
+<thead><tr><th>Tier</th><th>Levels</th><th>Use</th></tr></thead>
+<tbody>
+<tr><td><b>1</b></td><td>PDH, PDL, PWH, PWL</td><td>Sweepable for <b>Setup B</b> (reversal) and valid as T2 targets. Highest quality — most stops sit here.</td></tr>
+<tr><td><b>2</b></td><td>Asia high/low, London high/low, HOD/LOD once formed, last M15 demand/supply swing</td><td>Sweepable for <b>Setup A</b> (continuation). Valid as T2 targets.</td></tr>
+<tr><td><b>3</b></td><td>Round numbers (00, 50), the M15 range mid, unmitigated M15 FVG</td><td>Valid as <b>T1 targets only</b>. Never entry triggers.</td></tr>
+<tr><td><b>4</b></td><td>Trendlines, EQH/EQL pairs, M1 FVGs, indicators</td><td><b>Context only.</b> Never a reason to enter on their own.</td></tr>
+</tbody>
+</table>
+
+<div class="card warn">
+<span class="tag w">Tier discipline</span>
+<p style="margin-bottom:0">If a level is not on the list, it does not exist today. EQH/EQL is the common trap — the handbook treats it as retail liquidity, which is right, but an "equal highs" pair is only tradeable once price has actually swept it and closed back. Un-swept equal highs are a drawing, not a setup.</p>
+</div>
+
+<h2 id="bias">Bias rules</h2>
+
+<p>Bias is read from M15 structure with three drawings only: the last two confirmed BOS marks and the last CHoCH mark.</p>
+
+<pre><b>BULLISH</b>  last CHoCH was bullish, and the BOS after it was bullish
+<b>BEARISH</b>  last CHoCH was bearish, and the BOS after it was bearish
+<b>NEUTRAL</b>  last event is a CHoCH against the prior trend, with no BOS yet
+          → no trades until a BOS confirms</pre>
+
+<ul>
+<li>BOS = a <b>full M15 candle close</b> beyond a prior M15 swing. A wick through is a sweep, not a BOS.</li>
+<li>Bias is locked at <b>09:30</b> and does not change intraday. If a sweep later breaks structure against your bias, that day's Setup A is void — it does not become a Setup B unless it swept a Tier 1 level.</li>
+<li>Neutral bias at 09:30 = no trades today. Roughly one day in four.</li>
+</ul>
+
+<h2 id="gates">Gates</h2>
+
+<div class="card rule">
+<span class="tag r">G1 — Instrument</span>
+<p style="margin-bottom:0">XAU/USD only.</p>
+</div>
+
+<div class="card rule">
+<span class="tag r">G2 — Bias</span>
+<p style="margin-bottom:0">Bias must be bullish or bearish, locked at 09:30. Neutral = stand down.</p>
+</div>
+
+<div class="card rule">
+<span class="tag r">G3 — Level</span>
+<p style="margin-bottom:0">The level swept must be Tier 1 or Tier 2, and must be <b>unmitigated</b> (not already traded through in the last 24 hours).</p>
+</div>
+
+<div class="card rule">
+<span class="tag r">G4 — Volatility</span>
+<p>Read M15 ATR(14) — a ruler, not a signal. It produces no cross, no colour, no plot. Skip the day if ATR is below the 25th percentile of the last 100 M15 bars, or above the 90th.</p>
+<p style="margin-bottom:0"><b>Drawing-only equivalent</b> if you refuse the read: skip if yesterday's range was under half the range of the day before (dead), or over twice it (chaos).</p>
+</div>
+
+<div class="card rule">
+<span class="tag r">G5 — Calendar</span>
+<p style="margin-bottom:0">No entry within 10 minutes either side of a red USD release. If already in, leave the stop alone.</p>
+</div>
+
+<div class="card rule">
+<span class="tag r">G6 — Clock</span>
+<p style="margin-bottom:0">Entries 09:45:00–11:00:00 ET. Maximum 2 trades per day, one per level. No re-entry on the same level. Flat by 12:00:00 ET.</p>
+</div>
+
+<div class="card rule">
+<span class="tag r">G7 — Reward room</span>
+<p style="margin-bottom:0">T1 must be at least <b>1.5R</b> from entry and must be a Tier 3 level or better. Under 1.5R, skip — this is the rule that kills the 5R fantasy and most bad trades with it.</p>
+</div>
+
+<h2 id="setups">Setup A and Setup B</h2>
+
+<div class="card good">
+<span class="tag g">Setup A — continuation sweep (primary)</span>
+<p><b>Long, bullish bias, after 09:45 ET:</b></p>
+<ol>
+<li>Price sweeps a <b>Tier 2 low</b> (Asia low, London low, or the last M15 demand swing).</li>
+<li>The sweep penetrates by ≥ 0.10% of price (≈4.00 on gold at 4,000; ≈1.60 at 1,600).</li>
+<li>The M15 candle <b>closes back above</b> that low. This is the reclaim — without it there is no setup.</li>
+<li>Then follow the trigger sequence below.</li>
+</ol>
+<p style="margin-bottom:0">Mirror for shorts in bearish bias at a Tier 2 high.</p>
+</div>
+
+<div class="card good">
+<span class="tag g">Setup B — external reversal (secondary, max 1/day)</span>
+<p><b>Short, bullish bias, after 09:45 ET:</b></p>
+<ol>
+<li>Price sweeps <b>PDH or PWH</b> (Tier 1).</li>
+<li>Penetration ≥ 0.10% of price.</li>
+<li>The M15 candle <b>closes back below</b> the level.</li>
+<li>Then follow the trigger sequence below.</li>
+</ol>
+<p style="margin-bottom:0">Mirror for longs in bearish bias at PDL/PWL. Setup B is always counter-bias — that is why it needs a Tier 1 level to justify itself.</p>
+</div>
+
+<div class="card warn">
+<span class="tag w">Conflict</span>
+<p style="margin-bottom:0">If a Setup A and a Setup B are live at the same time, take <b>Setup A</b>. You get one attempt per level. Two stops on the day ends it.</p>
+</div>
+
+<h2 id="trigger">Trigger sequence</h2>
+
+<p>After a valid sweep and reclaim, on M1, in the reversal direction:</p>
+
+<ol>
+<li><b>CHoCH.</b> An M1 candle must <b>close</b> beyond the most recent M1 swing formed after the sweep extreme. Wicks do not count.</li>
+<li><b>Mark the zone.</b> Identify the M1 order block or FVG created by the impulse leg that produced that CHoCH — the last opposing candle before the move, or the gap in the move.</li>
+<li><b>Entry.</b> Limit at the <b>50%</b> of that zone. Valid for <b>3 M1 candles</b>. Not filled in 3 candles → cancel, no chasing.</li>
+<li><b>Skip conditions.</b> Skip if price returns through the sweep extreme before the limit fills, or if the limit sits more than 2× the sweep-to-CHoCH distance from price.</li>
+</ol>
+
+<div class="card warn">
+<span class="tag w">Never</span>
+<p style="margin-bottom:0">Never enter on the sweep candle. Never enter on the CHoCH candle at market. Never enter without a zone. The 3-candle limit is what keeps you out of the middle of the move.</p>
+</div>
+
+<h2 id="manage">Stop, target, management</h2>
+
+<h4>Stop</h4>
+<p>Beyond the sweep extreme plus buffer. Buffer = <code>max(0.20 × ATR(M1), 3 × spread)</code>. On gold at a 30-cent spread that is a 0.90 floor. Never tighter — on M1, a tighter stop is a donation to the spread.</p>
+
+<h4>Targets</h4>
+<ul>
+<li><b>T1</b> — nearest opposing Tier 3 or better level, minimum 1.5R. Resting limit, 50% of size.</li>
+<li><b>T2</b> — next Tier 1 or Tier 2 level. Resting limit, remainder.</li>
+<li>If no valid T1 exists at ≥1.5R, <b>no trade</b>.</li>
+</ul>
+
+<h4>Management</h4>
+<table>
+<thead><tr><th>Event</th><th>Action</th></tr></thead>
+<tbody>
+<tr><td>T1 filled</td><td>Stop to BE + 1× spread. Nothing else.</td></tr>
+<tr><td>20 minutes in, no T1, price back inside the zone</td><td>Exit at market.</td></tr>
+<tr><td>12:00:00 ET</td><td>Hard flat, all of it.</td></tr>
+<tr><td>Any point</td><td>Stop never widened, never removed. T1/T2 never moved further.</td></tr>
+</tbody>
+</table>
+
+<h2 id="diagram">Anatomy</h2>
+
+<svg viewBox="0 0 720 400" style="width:100%;height:auto;background:#080b0d;border:1px solid #212b32;border-radius:6px;margin:18px 0">
+  <defs>
+    <marker id="a1" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L7,3 z" fill="#4fb3a5"></path></marker>
+    <marker id="a2" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L7,3 z" fill="#e2564a"></path></marker>
+  </defs>
+
+  <line x1="55" y1="120" x2="670" y2="120" stroke="#d9a83c" stroke-dasharray="5 4" stroke-width="1.5"></line>
+  <text x="556" y="113" fill="#d9a83c" font-family="monospace" font-size="10.5">TIER 2 LOW (Asia / London)</text>
+
+  <path d="M70 100 L150 130 L215 265 L255 300 L300 245 L345 205" stroke="#c2ccd3" stroke-width="1.8" fill="none"></path>
+  <circle cx="255" cy="300" r="4" fill="#e2564a"></circle>
+  <text x="205" y="322" fill="#e2564a" font-family="monospace" font-size="10.5">SWEEP + reclaim</text>
+
+  <rect x="330" y="205" width="26" height="26" fill="#16211f" stroke="#4fb3a5"></rect>
+  <text x="362" y="196" fill="#4fb3a5" font-family="monospace" font-size="10">M1 OB — limit at 50%</text>
+
+  <path d="M356 218 L430 175 L500 145 L580 95" stroke="#4fb3a5" stroke-width="2" fill="none" marker-end="url(#a1)"></path>
+  <text x="410" y="150" fill="#e7ebee" font-family="monospace" font-size="10">CHoCH first</text>
+
+  <line x1="300" y1="330" x2="670" y2="330" stroke="#e2564a" stroke-width="1.5" stroke-dasharray="3 3"></line>
+  <text x="520" y="346" fill="#e2564a" font-family="monospace" font-size="10.5">STOP = sweep low − buffer</text>
+
+  <line x1="356" y1="175" x2="670" y2="175" stroke="#4fb3a5" stroke-width="1.2" stroke-dasharray="3 3"></line>
+  <text x="556" y="169" fill="#4fb3a5" font-family="monospace" font-size="10.5">T1 ≥ 1.5R (50%)</text>
+
+  <line x1="356" y1="80" x2="670" y2="80" stroke="#4fb3a5" stroke-width="1.2" stroke-dasharray="3 3"></line>
+  <text x="556" y="74" fill="#4fb3a5" font-family="monospace" font-size="10.5">T2 next level</text>
+
+  <line x1="356" y1="60" x2="356" y2="345" stroke="#4b8fd6" stroke-width="1" stroke-dasharray="2 5"></line>
+  <text x="300" y="372" fill="#4b8fd6" font-family="monospace" font-size="10">1R</text>
+</svg>
+
+<h2 id="sizing">Sizing</h2>
+
+<pre><b>risk_$    = account × risk_%</b>
+<b>stop_dist = |entry − stop|</b>
+<b>size_oz   = risk_$ ÷ stop_dist</b>
+<b>lots      = floor(size_oz ÷ 100, 2)</b></pre>
+
+<div class="calc">
+  <div><label>Account (USD)</label><input id="c_a" type="number" value="10000" step="100"></div>
+  <div><label>Risk %</label><input id="c_r" type="number" value="0.5" step="0.05"></div>
+  <div><label>Entry</label><input id="c_e" type="number" value="2649.20" step="0.01"></div>
+  <div><label>Stop</label><input id="c_s" type="number" value="2647.90" step="0.01"></div>
+</div>
+<div class="out" id="c_o">—</div>
+
+<table>
+<thead><tr><th>Stage</th><th>Risk</th><th>Gate</th></tr></thead>
+<tbody>
+<tr><td>Backtest / demo</td><td class="num">0%</td><td>Until 100 backtest + 20 forward</td></tr>
+<tr><td>Micro-live</td><td class="num">0.25%</td><td>50 trades</td></tr>
+<tr><td>Standard</td><td class="num">0.50%</td><td>After 150 live with positive E</td></tr>
+<tr><td>Ceiling</td><td class="num">0.75%</td><td>Never exceeded</td></tr>
+</tbody>
+</table>
+
+<h2 id="ceilings">Ceilings</h2>
+
+<table>
+<thead><tr><th>Limit</th><th>Value</th><th>On hit</th></tr></thead>
+<tbody>
+<tr><td>Daily</td><td class="num">−1.5R</td><td>Platform closed</td></tr>
+<tr><td>Weekly</td><td class="num">−3.0R</td><td>No trades until Monday</td></tr>
+<tr><td>Monthly</td><td class="num">−6.0R</td><td>Flat for the month, full review, halve size on return</td></tr>
+<tr><td>Drawdown</td><td class="num">−8% peak</td><td>Halve size until new equity high</td></tr>
+<tr><td>Streak</td><td class="num">3 losses</td><td>Drop to 0.25% until 2 wins</td></tr>
+</tbody>
+</table>
+
+<h2 id="backtest">Backtest protocol</h2>
+
+<h4>Data</h4>
+<ul>
+<li>XAU/USD M1 with M15 higher, real spread of 0.30 charged on every entry and exit.</li>
+<li>Minimum 24 months, including one quiet and one volatile regime. Reserve the last 3 months as out-of-sample.</li>
+<li>Bar-by-bar replay. No scrolling ahead.</li>
+</ul>
+
+<h4>Honesty rules</h4>
+<ul>
+<li>Entry fills only if price trades <b>into</b> the 50% level within 3 candles. Otherwise the trade is a <b>no-fill</b> — log it, do not chase.</li>
+<li>If stop and T1 are inside the same M1 candle, resolve <b>stop first</b>.</li>
+<li>Log every skipped day and the failing gate. Skips are half the dataset.</li>
+<li>Never adjust a rule mid-test. Finish the 100 first.</li>
+</ul>
+
+<h4>Log columns</h4>
+<pre>date | bias | level_type | level_tier | swept_by | m15_reclaim | atr_m15 |
+atr_pct | choch_time | zone_type | entry | stop | r_dist | t1 | t2 | t1_r |
+outcome | mfe_r | mae_r | r_result | gate_failed | process_score | notes</pre>
+
+<p><b>outcome</b> ∈ {T1, T2, BE, SL, TIME, NOFILL}. <b>r_result</b> ∈ {+T2R, +1.0, 0, −1}. MFE/MAE are mandatory — they are the only way to know whether the stop and T1 placement are right.</p>
+
+<div class="card key">
+<span class="tag k">Volume of work</span>
+<p style="margin-bottom:0">100 logged trades at roughly 5–7 valid setups per month means 15–20 months of data and about 35 hours. That is less than one paid course and it produces an answer the course never gave you.</p>
+</div>
+
+<h2 id="math">Expectancy math</h2>
+
+<pre><b>E = (win% × avg_win_R) − (loss% × avg_loss_R)</b></pre>
+
+<p>With 50% off at T1, a BE stop after T1, and the rest to T2, the outcome set is roughly +2.2R, +0.9R, 0R and −1R. Break-even sits near a 41% loss rate. Anything above ~44% win rate is a working system at these ratios.</p>
+
+<div class="calc">
+  <div><label>Win rate %</label><input id="e_w" type="number" value="45" step="1"></div>
+  <div><label>Avg win (R)</label><input id="e_aw" type="number" value="1.5" step="0.1"></div>
+  <div><label>Avg loss (R)</label><input id="e_al" type="number" value="1.0" step="0.1"></div>
+</div>
+<div class="out" id="e_o">—</div>
+
+<h2 id="kill">Kill or keep</h2>
+
+<p>At trade 100 only, on the combined backtest and forward sample:</p>
+
+<table>
+<thead><tr><th>Expectancy</th><th>Verdict</th></tr></thead>
+<tbody>
+<tr><td class="num">&gt; +0.05R</td><td>Keep. Continue to 200. Change nothing.</td></tr>
+<tr><td class="num">−0.05R to +0.05R</td><td>Keep. 100 more. Zero changes. Inconclusive is not broken.</td></tr>
+<tr><td class="num">&lt; −0.05R</td><td>Kill. Change <b>one</b> gate — usually the penetration threshold — and re-test 100.</td></tr>
+</tbody>
+</table>
+
+<h2 id="sop">Daily SOP</h2>
+
+<pre><b>08:40</b>  Calendar. Red events marked.
+<b>08:45</b>  Mark PDH, PDL, PWH, PWL. Mark Asia high/low, London high/low.
+<b>08:50</b>  Mark last two M15 BOS and last CHoCH. Set bias. Neutral → stand down.
+<b>08:55</b>  ATR(M15) vs percentiles. Out of band → stand down.
+<b>09:00</b>  M15 FVG and round numbers marked as T1 candidates only.
+<b>09:30</b>  Bias locked. Do not revise.
+<b>09:30–09:45</b>  Watch only. No entries in the first 15 minutes.
+<b>09:45–11:00</b>  Sweep watch → reclaim → M1 CHoCH → 50% limit, 3 candles.
+<b>11:00</b>  Entry window closed. Manage only.
+<b>12:00</b>  Hard flat.
+<b>12:10</b>  Log. Screenshot. Process score. Platform closed.</pre>
+
+<h2 id="checklist">Checklist</h2>
+<div class="progress"><i id="pb"></i></div>
+<p style="font:12px var(--mono);color:var(--mute)"><span id="pc">0</span>/12 gates passed</p>
+
+<ul class="chk" id="ck">
+<li><input type="checkbox"><span>Calendar marked, red events timed</span></li>
+<li><input type="checkbox"><span>Tier 1 levels marked: PDH, PDL, PWH, PWL</span></li>
+<li><input type="checkbox"><span>Tier 2 levels marked: Asia H/L, London H/L, last M15 demand/supply swing</span></li>
+<li><input type="checkbox"><span>Bias set from last CHoCH + BOS. Bullish, bearish, or neutral</span></li>
+<li><input type="checkbox"><span>ATR(M15) inside the 25th–90th percentile band</span></li>
+<li><input type="checkbox"><span>T1 candidates marked as Tier 3 only</span></li>
+<li><input type="checkbox"><span>Sweep occurred on a Tier 1 or Tier 2 level, unmitigated</span></li>
+<li><input type="checkbox"><span>Penetration ≥ 0.10% of price</span></li>
+<li><input type="checkbox"><span>M15 candle closed back inside the range</span></li>
+<li><input type="checkbox"><span>M1 CHoCH closed beyond the post-sweep swing</span></li>
+<li><input type="checkbox"><span>Limit at 50% of the OB/FVG, T1 ≥ 1.5R, size calculated</span></li>
+<li><input type="checkbox"><span>Stop and both targets placed as orders before the fill</span></li>
+</ul>
+
+<h2 id="leaks">Your four leaks, and where each is closed</h2>
+
+<table>
+<thead><tr><th>Leak from your history</th><th>Closed by</th></tr></thead>
+<tbody>
+<tr><td>Strategy hopping every few weeks</td><td>200-trade contract; kill test only at 100 and 200</td></tr>
+<tr><td>No sample, judging on 15 trades</td><td>100 logged trades before any verdict; skip logging mandatory</td></tr>
+<tr><td>Giving back profit plus capital</td><td>0.5% risk, −1.5R day, −3R week, −6R month, 12:00 flat</td></tr>
+<tr><td>Overtrading on "fast trader" identity</td><td>One 75-minute window, 2 trades max, one per level, no re-entry</td></tr>
+</tbody>
+</table>
+
+<h2 id="dodont">Do / Don't master list</h2>
+
+<div class="grid2">
+<div>
+<h4 style="color:var(--ac)">Always do</h4>
+<table class="do">
+<tbody>
+<tr><td>1</td><td>Mark every level before 09:30</td></tr>
+<tr><td>2</td><td>Lock bias at 09:30 and never revise it</td></tr>
+<tr><td>3</td><td>Wait for the M15 reclaim close</td></tr>
+<tr><td>4</td><td>Wait for the M1 CHoCH close</td></tr>
+<tr><td>5</td><td>Enter at 50% of the zone with a limit</td></tr>
+<tr><td>6</td><td>Cancel after 3 candles if unfilled</td></tr>
+<tr><td>7</td><td>Place stop and both targets before the fill</td></tr>
+<tr><td>8</td><td>Check T1 ≥ 1.5R or skip</td></tr>
+<tr><td>9</td><td>Move to BE only at T1, only</td></tr>
+<tr><td>10</td><td>Flat everything by 12:00</td></tr>
+<tr><td>11</td><td>Log 22 columns within 30 minutes</td></tr>
+<tr><td>12</td><td>Score process separately from P&amp;L</td></tr>
+<tr><td>13</td><td>Stop at −1.5R, no exceptions</td></tr>
+<tr><td>14</td><td>Take the skip when a gate fails</td></tr>
+</tbody>
+</table>
+</div>
+<div>
+<h4 style="color:var(--bad)">Never do</h4>
+<table class="dont">
+<tbody>
+<tr><td>1</td><td>Enter on the sweep candle</td></tr>
+<tr><td>2</td><td>Enter on a naked order block with no sweep</td></tr>
+<tr><td>3</td><td>Trade a level that isn't Tier 1 or 2</td></tr>
+<tr><td>4</td><td>Trade an already-mitigated level</td></tr>
+<tr><td>5</td><td>Treat a wick through as a BOS or a CHoCH</td></tr>
+<tr><td>6</td><td>Trade the Asia or London session</td></tr>
+<tr><td>7</td><td>Take a third trade</td></tr>
+<tr><td>8</td><td>Re-enter the same level after a stop</td></tr>
+<tr><td>9</td><td>Chase a missed limit</td></tr>
+<tr><td>10</td><td>Widen or remove a stop</td></tr>
+<tr><td>11</td><td>Move T1 further out</td></tr>
+<tr><td>12</td><td>Add to a position or average</td></tr>
+<tr><td>13</td><td>Trade through red news</td></tr>
+<tr><td>14</td><td>Risk 1–2% as the handbook says</td></tr>
+<tr><td>15</td><td>Trade a neutral-bias day</td></tr>
+<tr><td>16</td><td>Run two markets at once</td></tr>
+<tr><td>17</td><td>Change a rule mid-test</td></tr>
+<tr><td>18</td><td>Judge before 100 trades</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+
+<h2 id="plan">12-week plan</h2>
+
+<table>
+<thead><tr><th>Week</th><th>Task</th><th>Output</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Build the log sheet. Print the rules card. 10 practice replays, no logging.</td><td>Gates memorised</td></tr>
+<tr><td>2–4</td><td>Backtest 15 per week, log 15 skips alongside.</td><td>45 trades</td></tr>
+<tr><td>5</td><td>Interim expectancy. Change nothing.</td><td>Snapshot</td></tr>
+<tr><td>6–8</td><td>Backtest 18 per week to 100.</td><td>100 trades, full stats</td></tr>
+<tr><td>9</td><td>Kill/keep test.</td><td>Verdict</td></tr>
+<tr><td>10–11</td><td>Forward demo, 10 per week.</td><td>20 forward trades</td></tr>
+<tr><td>12</td><td>Review. E ≥ 0 and process ≥ 4.5 → micro-live 0.25%.</td><td>Go / no-go</td></tr>
+</tbody>
+</table>
+
+<h2 id="card">Rules card</h2>
+
+<div class="card rule">
+<h4 style="margin-top:0">S+L — one page</h4>
+<p style="font-family:var(--mono);font-size:12.5px;line-height:2;margin-bottom:0">
+<b>MARKET</b> XAU/USD · NY · M15 context · M1 entry · drawings only<br>
+<b>G1</b> Instrument<br>
+<b>G2</b> Bias bullish or bearish at 09:30 · neutral = stand down<br>
+<b>G3</b> Level must be Tier 1 or 2 and unmitigated<br>
+<b>G4</b> ATR(M15) between 25th–90th pct of 100 bars<br>
+<b>G5</b> No entry ±10 min red USD news<br>
+<b>G6</b> 09:45–11:00 only · 2 trades max · one per level · flat 12:00<br>
+<b>G7</b> T1 ≥ 1.5R or skip<br>
+<b>SWEEP</b> penetration ≥ 0.10% of price · M15 closes back inside<br>
+<b>TRIGGER</b> M1 CHoCH close · limit at 50% of OB/FVG · 3-candle life<br>
+<b>STOP</b> beyond sweep extreme + max(0.20×ATR M1, 3×spread)<br>
+<b>EXITS</b> T1 50% → BE+spread · T2 rest · time stop 20 min · flat 12:00<br>
+<b>SIZE</b> 0.5% (0.25% first 50) · never by confidence<br>
+<b>CEILINGS</b> −1.5R day · −3R week · −6R month · −8% DD halve · 3 losses → 0.25%<br>
+<b>VERDICT</b> only at n=100 · E&gt;+0.05 keep · ±0.05 run 100 · &lt;−0.05 kill
+</p>
+</div>
+
+<h2 id="appendix">Appendix</h2>
+
+<h4>Handbook terms, as used here</h4>
+<p><b>POI</b> — any level in the hierarchy. Only Tier 1 and 2 are tradeable.<br>
+<b>Sweep</b> — penetration beyond a level by ≥0.10% of price <i>followed by</i> an M15 close back inside. A close beyond is a BOS, not a sweep.<br>
+<b>CHoCH</b> — M1 close beyond the swing formed after the sweep extreme.<br>
+<b>OB / FVG</b> — the zone left by the impulse leg that produced the CHoCH. Entry at 50%.<br>
+<b>IDM</b> — treated as a Tier 2 swing when it is unmitigated; otherwise context only.<br>
+<b>R</b> — one unit of risk, the stop distance. All results in R.</p>
+
+<h4>Source</h4>
+<p>Khan, <i>Trading Hub 3.0 — Member Handbook</i>, 2023. Mechanised here; all thresholds added by this document, not the original.</p>
+
+<footer>
+<p>S+L Protocol v1.0 · XAU/USD, NY, M15/M1 · re-test before any market change</p>
+<p style="margin-bottom:0">Thresholds are a starting hypothesis, not a promise. Your own 100-trade sample is the only evidence that counts.</p>
+</footer>
+
+</main>
+</div>
+
+
+
